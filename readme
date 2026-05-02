@@ -1,0 +1,81 @@
+# 🤖 Agente Gerenciador de Projetos de Software
+
+Agente inteligente desenvolvido com **Google ADK** e **Gemini** capaz de automatizar
+a criação e movimentação de tarefas no **Trello** a partir de linguagem natural.
+
+Projeto desenvolvido como parte do bootcamp **DIO - CI&T: Do Prompt ao Agente**.
+
+---
+
+## 💡 O que o agente faz
+
+- Recebe uma descrição de projeto ou funcionalidade em linguagem natural
+- Usa IA (Gemini) para identificar as tarefas necessárias
+- Cria cards automaticamente nas listas corretas do Trello
+- Move cards entre listas (Backlog → A Fazer → Em Progresso → Concluído)
+- Lista os cards de qualquer coluna do board
+
+---
+
+## 🛠️ Tecnologias utilizadas
+
+- Python 3.13
+- Google ADK (Agent Development Kit)
+- Google Gemini 2.5 Flash
+- Trello API
+- python-dotenv
+
+---
+
+## 📁 Estrutura do projeto
+
+agente-projeto/
+├── agent.py       # Agente principal e loop de conversa
+├── tools.py       # Ferramentas de integração com o Trello
+├── .env           # Variáveis de ambiente (não versionado)
+├── .gitignore     # Arquivos ignorados pelo Git
+└── README.md      # Este arquivo
+
+
+---
+
+## ⚙️ Como configurar
+
+### 1. Clone o repositório
+```bash
+git clone https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
+cd SEU_REPOSITORIO
+```
+
+### 2. Crie e ative o ambiente virtual
+```bash
+python -m venv .venv
+.venv\Scripts\Activate.ps1   # Windows
+```
+
+### 3. Instale as dependências
+```bash
+python -m pip install google-adk requests python-dotenv
+```
+
+### 4. Configure o arquivo `.env`
+Crie um arquivo `.env` na raiz com suas chaves:
+```env
+GOOGLE_API_KEY=sua_chave_google
+TRELLO_API_KEY=sua_chave_trello
+TRELLO_TOKEN=seu_token_trello
+TRELLO_BOARD_ID=seu_board_id
+```
+
+### 5. Execute o agente
+```bash
+python agent.py
+```
+
+---
+
+## 💬 Exemplos de uso
+
+Você: Crie as tarefas para um sistema de login: cadastro de usuário, tela de login e recuperação de senha
+Você: Liste os cards do Backlog
+Você: Mova o card "Tela de login" para Em Progresso
